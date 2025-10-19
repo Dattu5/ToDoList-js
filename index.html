@@ -1,0 +1,210 @@
+ <!DOCTYPE html>
+ <html lang="en">
+ <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+ </head>
+ <style>
+   body{
+    background-color:#10002b;
+   }
+   #container{
+    border: 1px solid black;
+    padding-top: 40px;
+    padding-bottom: 40px;
+    padding-left: 70px;
+    padding-right: 70px;
+    border-radius: 50px;
+    background-color: #7b2cbf;
+   }
+   #input{
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 50px;
+    padding-right: 50px;
+    margin-top: 20px;
+        border-radius: 20px;
+        margin-right: 20px;
+          background-color: #caf0f8;
+
+
+   }
+
+   input::placeholder {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+   opacity: 0.5;
+}
+#b{
+   border-radius: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 40px;
+    padding-right: 40px;
+      font-family: Verdana, Geneva, Tahoma, sans-serif;
+      font-size: 100;
+      background-color: #3c096c;
+      color:white;
+      border: 1px solid black;
+
+}
+h2{
+  padding-left: 110px;
+  color: #caf0f8;
+}
+#d1{
+    margin-top: 50px;
+      flex-direction: column; /* NEW */
+ }
+#b2{
+     border-radius: 10px;
+     padding-top: 2px;
+  padding-bottom: 2px;
+  padding-left: 10px;
+  padding-right: 10px;
+   font-size: 12px;          /* Smaller text */
+  background-color: #a40101;
+  color: white;
+  border: 1px solid black;
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  margin-top: 10px;
+    margin-bottom: 10px;
+
+  
+}
+ p{
+  color: white;
+
+  }
+  .task {
+  display: flex;
+  justify-content: space-between; /* NEW */
+
+}
+ 
+ /* Responsive styling */
+@media (max-width: 600px) {
+  body {
+    margin-top: 50px;
+    padding: 10px;
+  }
+
+  #container {
+    width: 100%;
+    max-width: 350px; /* container fits mobile */
+    padding: 20px;
+    border-radius: 20px;
+  }
+
+  h2 {
+    text-align: center;
+    font-size: 22px;
+    padding-left: 0;
+  }
+
+  #con {
+    display: flex;
+    flex-direction: row; /* keep input and button in one line */
+    flex-wrap: wrap;     /* wrap if too small */
+    gap: 10px;
+    justify-content: space-between;
+    margin-bottom: 15px;
+  }
+
+  #input {
+    flex: 1; /* takes remaining space */
+    padding: 10px;
+    border-radius: 15px;
+    font-size: 14px;
+    min-width: 0; /* fix overflow */
+  }
+
+  #b {
+    padding: 10px 15px;
+     font-size: 14px;
+     height: 42px;
+     margin-top: 20px;
+     
+    border-radius: 15px;
+    flex-shrink: 0; /* keep small */
+    background-color: #3c096c;
+    color: white;
+  }
+
+  #d1 {
+    margin-top: 10px;
+  }
+
+  .task {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  #b2 {
+    font-size: 12px;
+    padding: 5px 10px;
+    border-radius: 10px;
+  }
+
+  p {
+    margin: 0;
+    color: white;
+    word-break: break-word;
+  }
+}
+
+ 
+ </style>
+ <body style="display: flex;justify-content: center;align-items: center; margin-top: 200px; font-family: Verdana, Geneva, Tahoma, sans-serif ;">
+ 
+  <div id="container">
+<h2>To-Do List</h2>
+<div id="con">
+<input type="text" placeholder="Enter text" id="input" ><button id="b" onclick="f()">add</button>
+</div>
+<div id="d1"></div> 
+</div>
+
+   </body>
+  <script>
+    
+ function f(){
+
+  let input=document.getElementById('input').value;
+  if(input===""){
+    alert("enter text")
+  }else{
+let d1=document.getElementById('d1')
+
+  let div=document.createElement('div');
+  div.className = "task"; 
+
+  let p1=document.createElement('p')   ;
+  p1.innerHTML= "|   "+ input;
+
+   let p = document.createElement('button');
+  p.textContent = "Remove";
+  p.id = 'b2';
+  p.onclick = function () {
+    div.remove();
+  
+  };
+
+
+
+    d1.append(div);
+    div.append(p1)
+ div.append(p)
+
+  
+ }}
+ 
+   
+   </script>
+ </html>
